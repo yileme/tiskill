@@ -1,6 +1,6 @@
 # tiskill 是什么
 
-tiskill 是 [@译了么](https://xhslink.cn/o/3UlkBC8GKzqv) 制作的口笔译学习与实践工具箱，包含 **13 个 Agent Skills**，当前版本 **[0.14.1](VERSION)**。安装到支持 Skills 的 Agent 后，把材料和想解决的问题交给它，就能开始阅读、练习、查证或审校。
+tiskill 是 [@译了么](https://xhslink.cn/o/3UlkBC8GKzqv) 制作的口笔译学习、实践与学术写作工具箱，包含 **14 个 Agent Skills**，当前版本 **[0.15.0](VERSION)**。安装到支持 Skills 的 Agent 后，把材料和想解决的问题交给它，就能开始阅读、练习、查证、审校或规划论文。
 
 | 你想推进的事 | 可以得到什么 |
 | --- | --- |
@@ -10,15 +10,16 @@ tiskill 是 [@译了么](https://xhslink.cn/o/3UlkBC8GKzqv) 制作的口笔译�
 | 把通知、邮件或译文写清楚 | 保留事实、条件和语气的改稿；按需审校身份与性别措辞 |
 | 用真实材料练听说 | 听辨、跟读、复述或情景回应；反馈范围取决于实际可用音频 |
 | 从客户聊天推进到项目草案 | 需求简报、待确认问题、报价与回复草稿 |
+| 规划学术论文、改章节或判断来源 | 选题诊断、结构清单、检索与评估步骤、逐段修改建议 |
 
 ## 本次更新
 
-**0.14.1 已更新，共 13 项技能。** 合并发布 0.14.0 的医学论文技能与 0.14.1 的术语查证补强：
+**0.15.0 已更新，共 14 项技能。** 新增学术写作技能：
 
-- **医学论文编辑与翻译**：新增 `/tis-medical-paper`，支持计划讨论、用户草稿审校与忠实中英互译；目标期刊要求优先，保留研究事实，不编造研究或代写整篇论文。参考 AMA 第 11 版（2020）的已选读内容，公开包只含原创指导和来源定位。
-- **专业术语查证**：在 `/tis-usage-evidence` 中核对术语在线的概念、学科、定义、英文与来源年度；区分已读条目、公布信息待核及本句适用性。
+- **学术写作**：新增 `/tis-academic-writing`，支持选题与研究问题、研究设计、论文结构、文献检索、来源评估、引用诚信、校对与投稿。按 USC Libraries Writing Guide 的 56 个页面改写为中文可操作流程，逐节附来源标题与链接；与翻译/口译技能分开，不代写整篇论文，不编造研究、数据或引文。
+- **上一版功能**：医学论文编辑与翻译、术语在线查证继续可用。
 
-[完整更新说明](docs/changes-0.14.1.md) · [医学来源与验收](docs/medical-paper-acceptance.md) · [术语实查与限制](docs/termonline-acceptance.md)。此前新增的公共服务英文译写与外刊伴读继续可用，历版变化见相应说明。
+[完整更新说明](docs/changes-0.15.0.md) · [学术写作来源台账](skills/tis-academic-writing/references/sources.md) · [学术写作验收与限制](docs/academic-writing-acceptance.md) · [医学来源与验收](docs/medical-paper-acceptance.md) · [术语实查与限制](docs/termonline-acceptance.md)。此前新增的公共服务英文译写与外刊伴读继续可用，历版变化见相应说明。
 
 ## 安装与开始
 
@@ -28,7 +29,7 @@ tiskill 是 [@译了么](https://xhslink.cn/o/3UlkBC8GKzqv) 制作的口笔译�
 npx -y skills add yileme/tiskill -g --all
 ```
 
-这会将公开版本的全部 13 项技能安装到 skills CLI 支持的 Agent 目标。只装到 Claude Code 和 Codex 可用：
+这会将公开版本的全部 14 项技能安装到 skills CLI 支持的 Agent 目标。只装到 Claude Code 和 Codex 可用：
 
 ```bash
 npx -y skills add yileme/tiskill -g --agent claude-code codex --skill '*' -y
@@ -69,7 +70,7 @@ npx -y skills add yileme/tiskill -g --agent claude-code codex --skill '*' -y
 
 导出后先预览，再由你人工导入氢刻。导出清单记录文件和卡片修订；你事后明确告知已导入，才记录导入确认。没有新增阅读前端、自动同步、通知或 SRS，也未验证实际氢刻导入。[使用契约](docs/reading.md) · [合成样例验收与限制](docs/reading-acceptance.md)
 
-## 全部 13 项技能
+## 全部 14 项技能
 
 | 命令 | 适合什么时候用 | 主要输出 |
 | --- | --- | --- |
@@ -85,6 +86,7 @@ npx -y skills add yileme/tiskill -g --agent claude-code codex --skill '*' -y
 | [`/tis-reading`](skills/tis-reading/SKILL.md) | 网页剪藏、EPUB/PDF 选段、Markdown 阅读 | 来源笔记、词块句式、复述、实际输出与氢刻文件 |
 | [`/tis-public-service-english`](skills/tis-public-service-english/SKILL.md) | 公共场所名称、导向、警示、通知译写与批量审校 | 带场景条件、来源定位和证据状态的建议 |
 | [`/tis-medical-paper`](skills/tis-medical-paper/SKILL.md) | 医学论文计划、用户草稿审校与中英互译 | 优先问题、最小修改、来源定位与待核实项 |
+| [`/tis-academic-writing`](skills/tis-academic-writing/SKILL.md) | 学术论文选题、结构、文献检索、来源评估、引用或校订 | 分阶段流程、检查清单、来源定位与待核实项 |
 | [`/tis-update`](skills/tis-update/SKILL.md) | 同步本机已安装的技能 | 差异检查与受控同步 |
 
 
@@ -115,7 +117,7 @@ claude plugin install tis@tiskill-skills
 
 ## 方法与证据范围
 
-方法参考 Monterey 翻译框架、fake-english、[usage-evidence](https://github.com/xionglingsong/usage-evidence)、ATA 错误分类、简明语言与 EU 写作指南、UN 与 APA 包容性语言指南，以及业务规范。各方法的用途和适用范围见[整合映射](docs/method-provenance.md)、[简明语言来源](skills/tis-plain-language/references/sources.md)、[包容性语言来源](skills/tis-inclusive-language/references/sources.md)与[业务来源](skills/tis-client-service/references/sources.md)。
+方法参考 Monterey 翻译框架、fake-english、[usage-evidence](https://github.com/xionglingsong/usage-evidence)、ATA 错误分类、简明语言与 EU 写作指南、UN 与 APA 包容性语言指南、USC Libraries 学术写作指南，以及业务规范。各方法的用途和适用范围见[整合映射](docs/method-provenance.md)、[简明语言来源](skills/tis-plain-language/references/sources.md)、[包容性语言来源](skills/tis-inclusive-language/references/sources.md)、[学术写作来源](skills/tis-academic-writing/references/sources.md)与[业务来源](skills/tis-client-service/references/sources.md)。
 
 [真实译稿讲评案例](docs/examples/courier-translation-diagnosis.md)保留已授权的材料及证据边界；[双语检索实查](docs/bilingual-acceptance.md)记录实际访问限制。五份 EU 指南的 [536 页阅读记录](docs/source-reviews/README.md)说明资料覆盖范围，不证明模型理解或学习效果。自动测试验证数据、结构与操作边界，不替代教学质量或读者测试，也不构成机构认证。
 

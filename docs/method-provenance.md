@@ -32,3 +32,7 @@
 ## Medical-paper editing
 
 AMA Manual of Style, 11th edition (2020), informs selected editing and source-check workflows in tis-medical-paper. See its references/sources.md for actual physical/printed page scope; conversion does not imply full close reading, current policy, clinical correctness or automatic reporting-guideline compliance. Substantive writing remains user-authored; AI supports planning, editing and faithful translation.
+
+## Academic writing
+
+USC Libraries' *Organizing Your Social Sciences Research Paper* guide (Robert V. Labaree), 56 pages last updated 4 November 2026, informs `tis-academic-writing`. The skill rewrites the guide's methodology into Chinese workflows and keeps a per-section source line; see its [source ledger](../skills/tis-academic-writing/references/sources.md). This is a teaching source for US social and behavioral science writing, not a universal style manual or an institutional mandate. Citation formats, course requirements and target-journal rules must be checked separately. All 56 pages returned HTTP 200 and were text-extracted; that does not establish visual proofing, current disciplinary norms or learning outcomes.

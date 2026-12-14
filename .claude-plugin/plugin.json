@@ -1,6 +1,6 @@
 {
   "name": "tis",
-  "description": "口笔译学习与执业工具箱：实践、诊断、查证、简明语言、包容性语言、客户业务与更新。",
+  "description": "口笔译学习、执业与学术写作工具箱：实践、诊断、查证、简明语言、包容性语言、学术写作、客户业务与更新。",
   "skills": [
     "./skills/tis",
     "./skills/tis-translation-practice",
@@ -14,9 +14,10 @@
     "./skills/tis-inclusive-language",
     "./skills/tis-reading",
     "./skills/tis-public-service-english",
-    "./skills/tis-medical-paper"
+    "./skills/tis-medical-paper",
+    "./skills/tis-academic-writing"
   ],
-  "version": "0.14.1",
+  "version": "0.15.0",
   "homepage": "https://github.com/yileme/tiskill",
   "repository": "https://github.com/yileme/tiskill",
   "author": {

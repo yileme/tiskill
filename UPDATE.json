@@ -1,5 +1,5 @@
 {
-  "version": "0.14.1",
-  "notice": "新增医学论文草稿审校与忠实互译，完善术语在线的学科、定义和来源查证",
-  "details_url": "https://github.com/yileme/tiskill/blob/main/docs/changes-0.14.1.md"
+  "version": "0.15.0",
+  "notice": "新增学术写作技能：选题、结构、文献检索、引用与校订流程，来源可追溯",
+  "details_url": "https://github.com/yileme/tiskill/blob/main/docs/changes-0.15.0.md"
 }
