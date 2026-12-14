@@ -5,14 +5,14 @@ from pathlib import Path
 import re
 
 ROOT = Path(__file__).resolve().parents[1]
-NAMES = ("tis", "tis-translation-practice", "tis-translation-diagnosis", "tis-real-english", "tis-usage-evidence", "tis-plain-language", "tis-speaking-practice", "tis-update", "tis-client-service", "tis-inclusive-language", "tis-reading", "tis-public-service-english", "tis-medical-paper")
+NAMES = ("tis", "tis-translation-practice", "tis-translation-diagnosis", "tis-real-english", "tis-usage-evidence", "tis-plain-language", "tis-speaking-practice", "tis-update", "tis-client-service", "tis-inclusive-language", "tis-reading", "tis-public-service-english", "tis-medical-paper", "tis-academic-writing")
 VERSION = (ROOT / "VERSION").read_text().strip()
 assert re.fullmatch(r"(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)", VERSION)
 update = json.loads((ROOT / "UPDATE.json").read_text())
 market = json.loads((ROOT / ".claude-plugin/marketplace.json").read_text())
 plugin = json.loads((ROOT / ".claude-plugin/plugin.json").read_text())
 assert update["version"] == market["metadata"]["version"] == plugin["version"] == VERSION
-assert len(NAMES) == 13
+assert len(NAMES) == 14
 assert {p.name for p in (ROOT / "skills").iterdir() if p.is_dir()} == set(NAMES)
 assert 1 <= len(update["notice"]) <= 100
 assert len(market["plugins"]) == 1
@@ -89,8 +89,32 @@ for path in medical.rglob("*"):
             if "://" not in target and not target.startswith("#"):
                 assert (path.parent / target.split("#", 1)[0]).is_file(), (path, target)
 assert "ti-medical-paper" in (ROOT / "skills/tis/SKILL.md").read_text()
+# Academic-writing distribution: 56 fetched pages mapped to seven authored groups.
+academic = ROOT / "skills/tis-academic-writing"
+academic_meta = json.loads((academic / "references/source-metadata.json").read_text())
+academic_sources = academic_meta["sources"]
+assert academic_meta["page_count"] == len(academic_sources) == 56
+assert len({s["id"] for s in academic_sources}) == 56
+assert all(s["http_status"] == 200 and s["extraction"] == "ok" for s in academic_sources), "unfetched source"
+assert all(s["url"].startswith("https://") and s["title"] and s["attribution"] for s in academic_sources)
+academic_ledger = (academic / "references/sources.md").read_text()
+assert all(s["url"] in academic_ledger for s in academic_sources), "source missing from ledger"
+academic_groups = {f"{s['group']}.md" for s in academic_sources}
+assert len(academic_groups) == 7
+assert academic_groups == {p.name for p in (academic / "references").glob("0*.md")}
+for path in academic.rglob("*"):
+    if not path.is_file():
+        continue
+    assert path.suffix in (".md", ".json"), path
+    text = path.read_text()
+    assert not any(marker in text for marker in ("/Users/", "Nutstore Files", "sk-")), path
+    if path.suffix == ".md":
+        for target in re.findall(r"\[[^\]]*\]\(([^)]+)\)", text):
+            if "://" not in target and not target.startswith("#"):
+                assert (path.parent / target.split("#", 1)[0]).is_file(), (path, target)
+assert "tis-academic-writing" in (ROOT / "skills/tis/SKILL.md").read_text()
 readme = (ROOT / "README.md").read_text()
-assert f"[{VERSION}](VERSION)" in readme and "全部 13 项技能" in readme
+assert f"[{VERSION}](VERSION)" in readme and "全部 14 项技能" in readme
 assert all(f"skills/{name}/SKILL.md" in readme for name in NAMES)
 # Standalone evidence references and current terminology release navigation.
 for path in [*(ROOT / "skills/tis-usage-evidence").rglob("*.md"),
