@@ -36,3 +36,7 @@ AMA Manual of Style, 11th edition (2020), informs selected editing and source-ch
 ## Academic writing
 
 USC Libraries' *Organizing Your Social Sciences Research Paper* guide (Robert V. Labaree), 56 pages last updated 4 November 2026, informs `tis-academic-writing`. The skill rewrites the guide's methodology into Chinese workflows and keeps a per-section source line; see its [source ledger](../skills/tis-academic-writing/references/sources.md). This is a teaching source for US social and behavioral science writing, not a universal style manual or an institutional mandate. Citation formats, course requirements and target-journal rules must be checked separately. All 56 pages returned HTTP 200 and were text-extracted; that does not establish visual proofing, current disciplinary norms or learning outcomes.
+
+## Translation master perspectives
+
+公开出版的翻译方法论、时政话语规范与名家审校视角的逐项书目、落盘位置、资料局限与版权边界，另见 [翻译名家方法论与时政规范的来源与整合记录](master-translation-provenance.md)。
