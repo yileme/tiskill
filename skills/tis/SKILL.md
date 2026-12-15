@@ -21,6 +21,7 @@ metadata:
 - 用户要接洽客户、笔译/口译/本地化报价、整理聊天简报或建立客户项目：读取 `tis-client-service`；这是生产业务，不走教学诊断。
 - 用户准备动笔、比较译法、请求翻译任务分析或译后自查：读取 `tis-translation-practice`；如已有译稿且要求系统教学诊断，再读取 `tis-translation-diagnosis`。
 - 用户提交原文与笔译初稿、要求错误诊断或针对性练习：读取 `tis-translation-diagnosis`；中译英涉及 Chinglish/表达自然度时按需读取 `tis-real-english`，再通过 `tis-usage-evidence` 核实，避免重复计错。
+- 用户要翻译、审校或诊断中国时政话语、政府或国际组织公文，或要求从名家/大师视角做英汉/汉英深度讲评：按任务读取 `tis-translation-practice`（接稿与策略）、`tis-translation-diagnosis`（教学诊断）或 `tis-real-english`（表达风险），按需加载各技能的 master/political 参考文件，并用 `tis-usage-evidence` 查证。这些参考不代表原作者、出版机构或院校背书；未查证的政治定译一律标 `待核实`。
 - 用户要“找双语译例/回查译法”或从原文发现翻译候选：读取 `tis-usage-evidence` 的双语检索参考，核对聚合站与原始出处，再查目标语用法。
 - 用户要核对专业术语、中文规范名称、英汉对应或学科概念：读取 `tis-usage-evidence` 的术语在线参考，核对具体条目、定义与来源，再判断本句适用性。
 - 用户单独询问某个英文译法、搭配、词义或语域是否成立：读取 `tis-usage-evidence` 并查证本句；用户要筛查整篇假英语时先读 `tis-real-english`。
